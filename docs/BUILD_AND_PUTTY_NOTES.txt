@@ -1,0 +1,98 @@
+TEXT-BASED RPG  -  NUCLEO-L476RG  -  System Workbench for STM32 (Windows)
+=========================================================================
+
+WHAT IS IN THIS FOLDER
+  src/asm_utils.s   assembly: string length, case-insensitive compare, number parse,
+                    random numbers, serial send / receive / key-waiting
+  src/hw.c          clock, serial port (USART2) and timer setup (the only hardware file)
+  src/io.c          screen / keyboard / random-number helpers
+  src/game.c        game engine: menus, rooms, map, RECALL, inventory, character builder
+  src/puzzles.c     lock pick, passcode, timing click, optional Blackjack, final questions
+  src/text.c        ALL DIALOGUE (write your story here)
+  src/art.c         ASCII art
+  src/main.c        entry point
+  inc/              header files
+
+CREATE THE PROJECT AND ADD THESE FILES  (about 5 minutes)
+  1. File > New > C Project.  Name it, e.g. "TextRPG".  Project type: Executable >
+     "Ac6 STM32 MCU Project".  Toolchain: Ac6 STM32 MCU GCC.  Next.
+  2. Series STM32L4 > Board NUCLEO-L476RG.  Next.
+  3. Firmware: "Hardware Abstraction Layer (Cube HAL)".  Next, then Finish.
+     (The first time it may download the STM32Cube L4 package. Say yes.)
+  4. In Project Explorer, copy everything inside this zip's  src  folder into the project's
+     src folder, and everything inside  inc  into the project's inc folder
+     (drag and drop, choose "Copy files").  Answer YES to overwrite main.c.
+     If you copy with Windows Explorer instead, click the project and press F5.
+  5. Project > Build Project  (or Ctrl+B).  The Console should end with
+     "Finished building target" and no errors.
+
+RUN IT
+  1. Plug the board into USB.  Open Device Manager > Ports and note the COM number of
+     "STMicroelectronics STLink Virtual COM Port".
+  2. Open a terminal (Tera Term or PuTTY) on that COM port:
+        speed 115200, 8 data bits, no parity, 1 stop bit, no flow control.
+  3. In System Workbench: Run > Debug As > Ac6 STM32 C/C++ Application (first time: accept
+     the defaults, debugger = ST-LINK).  When it stops at main, press Resume (F8).
+  4. The title screen appears in the terminal.  If the terminal was opened after the game
+     started, press the black RESET button on the board to restart it.
+  Tip: only one program can use the COM port at a time, so close other terminals first.
+
+ADD YOUR DIALOGUE
+  Open src/text.c.  Every line looks like this, in the order the player meets them:
+        [D_INTRO]   = "",   /* Corner of Bed */
+  Put your words between the quotes:
+        [D_INTRO]   = "You wake up in a quiet room.",
+  - A new line inside the text is \n.   A quote mark inside the text is \"
+  - Long text: split it into pieces inside ( ) and keep the comma at the end:
+        [D_INTRO]   = ("You wake up in a quiet room. "
+                       "Something feels wrong."),
+  - A slot left as "" prints nothing.  Every filled slot waits for ENTER before continuing.
+  - Always keep the comma at the end of each line.
+  - To add a new slot: add a name in inc/text.h (before D_COUNT), add a line for it in
+    src/text.c, and call dlg(D_NAME); where you want it in src/game.c or src/puzzles.c.
+  Save, build, run. No other file needs to change. Text lives in flash memory,
+  and the whole game is about 12 KB, so you have hundreds of KB for words.
+  ASCII art: edit src/art.c (a backslash must be typed as two:  \\ ).
+
+CONTROLS (shown to the player)
+  Type the number of a choice and press ENTER.
+  At any prompt:  map = show map   recall = show clues   inv = show items   help
+  Characters: Avery = Easy puzzles, Aryu = Hard puzzles.
+
+IF SOMETHING GOES WRONG
+  - "undefined reference to SystemCoreClock": the project is missing system_stm32l4xx.c.
+    Create the project again using "Hardware Abstraction Layer (Cube HAL)" (step 3).
+  - Blank terminal: wrong COM port, or speed not 115200; close other terminals; press RESET.
+  - Garbled characters: speed is not 115200.
+  - The clear-screen codes show up as odd symbols: set USE_ANSI_CLEAR to 0 in src/io.c.
+  - Two files named main.c (or another duplicate): delete the extra copy.
+
+SUBMITTING (Milestone 5, Part C)
+  File > Export > General > Archive File.  Tick your whole project, choose .zip, Finish.
+  Do not include the Debug folder. Test it: in a fresh workspace use File > Import >
+  General > Existing Projects into Workspace > Select archive file, then build and flash.
+
+
+=====================================================================
+EXTRA NOTES (added)
+=====================================================================
+QUIT: "Quit" on the main menu stops the program. Press the black RESET
+      button on the board to play again.
+
+DEMO SHORTCUT: typing  cheat  at any prompt reveals all four clues at
+      once (useful for a 60-second video). Remove demo_shortcut() in
+      game.c if you do not want it.
+
+PUTTY (Windows):
+  1. Device Manager > Ports (COM & LPT) > "STMicroelectronics STLink
+     Virtual COM Port (COMx)". Note x.
+  2. PuTTY: Connection type Serial, Serial line COMx, Speed 115200.
+  3. Connection > Serial: 8 data bits, 1 stop bit, Parity None,
+     Flow control None.
+  4. Terminal: Local echo = Force off, Local line editing = Force off.
+     Window: 120 columns x 50 rows.
+  5. Click Open, then press RESET on the board.
+  Only one program may hold the COM port at a time.
+
+Assumes a NUCLEO-L476RG (USART2 on PA2/PA3). A Discovery board uses
+different pins; change them in hw.c.
