@@ -54,7 +54,7 @@ int io_getline(char *buf, int max)
 
     for (;;) {
         char c = asm_uart_getc();
-        rng_stir();                                  /* human typing time is random */
+        rng_stir();                                  
 
         if (esc == 1) {
             esc = (c == '[' || c == 'O') ? 2 : 0;

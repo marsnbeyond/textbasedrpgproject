@@ -1,4 +1,4 @@
-/* hw.h - the only hardware-specific layer (STM32L476RG). Everything else is portable C. */
+/* hw.h - the only hardware-specific layer. Everything else is portable C. */
 #ifndef HW_H
 #define HW_H
 #include <stdint.h>

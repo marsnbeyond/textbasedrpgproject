@@ -1,16 +1,13 @@
-/* art.c - ASCII art. Replace the pictures with your own any time. */
+/* art.c - ASCII art */
 #include "art.h"
-
-/* Placeholder ASCII art. Swap in your own (patorjk.com/software/taag etc.).
- * Remember: a backslash inside a C string must be written as two: \\        */
 
 const char ART_TITLE[] =
 "      .   *        .        *      .\n"
 "   *        _..._        .        *\n"
 "      .   .'     '.   *       .\n"
-"         /   YOUR  \\      .\n"
-"        |    GAME   |   *\n"
-"         \\   TITLE /     .\n"
+"         /         \\      .\n"
+"        |    whO    |   *\n"
+"         \\        /     .\n"
 "    *     '._   _.'   .       *\n"
 "             '''\n";
 

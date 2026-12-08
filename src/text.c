@@ -3,10 +3,6 @@
 
 /* ===========================================================================
  * This is where all of the dialogue is!
- *
- * Tips: use \n for a new line; write a quote mark inside text as \" ; long text can be
- * split into several quoted pieces, one after another, before the comma. Always end each
- * slot with a comma. A slot left as "" prints nothing.
  * ========================================================================= */
 static const char *const DLG[D_COUNT] = {
 /* ---- title / menus ---- */
@@ -117,12 +113,10 @@ static const char *const DLG[D_COUNT] = {
                     "\nIt wasn't. Nothing about who she was needed forgiving. She just didn't have anyone to tell, and the silence grew louder than everything else."
                     "\nYou needed to know. Not to change what happened, but to finally stop carrying it.",
 /* ---- win screen ---- */
-[D_WIN]           = "You remember now, and you can finally let go. The room fades, quiet and warm, and for the first time in a long time, nothing is unfinished."
+[D_WIN]           = "You remember now, and you can finally let go. The room fades, quiet and warm. You finally realized who you are."
                     "\n"
                     "\nThank you for playing."
-                    "\n"
-                    "\nIf this story felt close to home, you're not alone. In the U.S., you can call or text 988 at any time to talk with someone.",
-};
+                };
 
 const char *dialogue_text(DlgId id)
 {
